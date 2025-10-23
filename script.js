@@ -13,7 +13,7 @@ function createCharacter(imie, klasa) {
         name: imie,
         role: klasa,
         level: 1,
-        skills: [],        
+        skills: [],
         equipment: {
             weapon: "",
             armor: "Fajne wyglądające galoty",
@@ -37,6 +37,24 @@ function learnSkill(character, newSkill) {
 function levelUp(character) {
     const obecnyPoziom = character.level
     character.level = obecnyPoziom + 1
+}
+
+function characterDescription(character) {
+    console.log(`
+=== KARTA POSTACI ===
+Imię: ${character.name}
+Klasa: ${character.role}
+Poziom: ${character.level}
+
+Umiejętności:
+${character.skills.map((skill) => "- " + skill).join("\n")}
+
+Ekwipunek:
+Broń: ${character.equipment.weapon}
+Zbroja: ${character.equipment.armor}
+Przedmioty:
+${character.equipment.items.map((item) => "- " + item).join("\n")}
+`)
 }
 
 
@@ -72,5 +90,10 @@ levelUp(myCharacter)
 // Wyświetlamy naszą postać (nasz obiekt, reprezentujący postać)
 console.log(myCharacter)
 
+// Uczymy postać nowej umiejętności
+learnSkill(myCharacter, "Bicie chłopów cepem")
+
 // Postać w tym miejscu powinna być wylevelowana aż 5 razy,
 // co w moim wypadku daje 6 level.
+
+characterDescription(myCharacter)
